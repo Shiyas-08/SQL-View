@@ -1,0 +1,77 @@
+create database SalesDB;
+use SalesDB;
+
+create table Sales(
+SaleId int primary key ,
+BookId int ,
+SaleDate Date ,
+SaleAmount int check(SaleAmount>0),
+
+foreign  key (BookId) references Bokks(BookId)
+ON DELETE CASCADE
+             
+);
+
+
+
+
+create table Authors(
+AuthId int primary key,
+AuthName varchar(15),
+country varchar(15)
+);
+
+create table Publisher(
+publiId int primary key ,
+PubliName varchar(29),
+City varchar(15)
+);
+
+
+create table Bokks(
+BookId int primary key ,
+Title varchar(30),
+price int check(price>0),
+AuthorId int,
+publiId int ,
+foreign key (AuthorId)
+references Authors(AuthId)
+on delete cascade
+on update cascade,
+
+foreign key (publiId) references Publisher(publiId)
+on delete cascade
+on update cascade
+
+
+);
+
+INSERT INTO Authors VALUES
+(1, 'APJ Abdul Kalam', 'India'),
+(2, 'Chetan Bhagat', 'India');
+
+INSERT INTO Publisher VALUES
+(1, 'Penguin', 'Delhi'),
+(2, 'HarperCollins', 'Mumbai');
+
+INSERT INTO Bokks VALUES
+(101, 'Wings of Fire', 500, 1, 1),
+(102, 'Half Girlfriend', 300, 2, 2);
+
+
+
+INSERT INTO Sales VALUES
+(1, 101, '2024-01-10', 500),
+(2, 101, '2024-03-15', 700),
+(3, 102, '2024-02-20', 300);
+
+ create view BookAuthorDetails
+  as
+  select b.BookId,b.Title,b.price,b.publiId,a.AuthName,a.country
+  from Bokks b
+  inner join Authors a
+  on a.AuthId=b.AuthorId;
+    
+
+
+    select * from BookAuthorDetails;
